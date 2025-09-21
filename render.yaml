@@ -1,0 +1,16 @@
+services:
+  - type: worker
+    name: slip-tracker
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    autoDeploy: true
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false   # we’ll set this secret in Render’s UI
+      - key: DB_PATH
+        value: /data/wl_tracker.sqlite3
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
